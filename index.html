@@ -143,6 +143,191 @@ footer p{font-size:12px;line-height:2}
  .gallery img{height:170px}
  .section h2{font-size:31px}
 }
+ 
+/* WEDDING GIFT PREMIUM */
+
+.gift-section {
+  position:relative;
+  overflow:hidden;
+  padding:90px 20px;
+  text-align:center;
+  background:linear-gradient(145deg,#f7effb,#e9d9f1,#faf5fc);
+}
+
+.gift-section h2 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  color:#76518b;
+  margin:15px 0 25px;
+}
+
+.gift-subtitle {
+  letter-spacing:4px;
+  font-size:10px;
+  color:#ad8dba;
+}
+
+.gift-image {
+  position:relative;
+  width:210px;
+  height:210px;
+  margin:25px auto;
+  animation:floatGift 3s ease-in-out infinite;
+}
+
+.gift-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  border:6px solid white;
+  box-shadow:0 10px 30px #76518b35;
+}
+
+.floating-heart {
+  position:absolute;
+  right:-15px;
+  top:10px;
+  color:#b58ac5;
+  font-size:35px;
+  animation:heartBeat 1.5s infinite;
+}
+
+.gift-section > h3 {
+  font-size:30px;
+  color:#79558d;
+}
+
+.gift-description {
+  max-width:480px;
+  margin:15px auto 30px;
+  font-size:13px;
+  line-height:2;
+  color:#796c80;
+}
+
+.gift-card {
+  max-width:380px;
+  margin:30px auto;
+  padding:35px 20px;
+  border-radius:25px;
+  background:rgba(255,255,255,.85);
+  border:1px solid #e2cce9;
+  box-shadow:0 15px 35px #76518b20;
+  animation:cardAppear 1s ease both;
+}
+
+.gift-icon {
+  font-size:55px;
+  animation:giftBounce 2s infinite;
+}
+
+.gift-card h3 {
+  font-size:27px;
+  color:#79558d;
+  margin:12px;
+}
+
+.gift-card p {
+  color:#93829a;
+  font-size:12px;
+}
+
+.dana-logo {
+  display:inline-block;
+  margin:25px 0 15px;
+  padding:10px 35px;
+  border-radius:12px;
+  background:#1689dc;
+  color:white;
+  font-weight:bold;
+  font-size:25px;
+  letter-spacing:3px;
+}
+
+.account-label {
+  margin-bottom:10px;
+}
+
+#danaNumber {
+  font-size:20px;
+  letter-spacing:2px;
+  color:#594169;
+}
+
+.gift-button {
+  margin-top:22px;
+  padding:14px 25px;
+  border:0;
+  border-radius:30px;
+  background:linear-gradient(90deg,#79558d,#aa80ba);
+  color:white;
+  font-weight:500;
+  box-shadow:0 5px 15px #79558d40;
+  animation:buttonGlow 2s infinite;
+}
+
+.gift-button:active {
+  transform:scale(.95);
+}
+
+#copyStatus {
+  margin-top:12px;
+  color:#79558d;
+}
+
+.gift-thanks {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:#9877a5;
+  margin-top:30px;
+}
+
+.gift-petals {
+  position:absolute;
+  top:10%;
+  left:8%;
+  color:#c6a2d2;
+  font-size:30px;
+  animation:rotateFlower 8s linear infinite;
+}
+
+.gift-petals.second {
+  left:auto;
+  right:8%;
+  top:65%;
+  animation:rotateFlower 10s linear infinite reverse;
+}
+
+@keyframes floatGift {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+@keyframes heartBeat {
+  0%,100% {transform:scale(1)}
+  50% {transform:scale(1.25)}
+}
+
+@keyframes giftBounce {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-8px)}
+}
+
+@keyframes cardAppear {
+  from {opacity:0;transform:translateY(30px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes buttonGlow {
+  0%,100% {box-shadow:0 5px 15px #79558d30}
+  50% {box-shadow:0 5px 25px #79558d75}
+}
+
+@keyframes rotateFlower {
+  to {transform:rotate(360deg)}
+ }
+ 
 </style>
 </head>
 
@@ -322,6 +507,21 @@ document.getElementById("rsvpForm").addEventListener("submit",function(e){
 
  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text),"_blank");
 });
+function copyDana() {
+  const number = document
+    .getElementById("danaNumber")
+    .textContent.trim();
+
+  navigator.clipboard.writeText(number)
+    .then(() => {
+      document.getElementById("copyStatus")
+        .textContent = "Nomor berhasil disalin ♡";
+    })
+    .catch(() => {
+      document.getElementById("copyStatus")
+        .textContent = "Silakan salin nomor secara manual.";
+    });
+ }
 </script>
 
 </body>
