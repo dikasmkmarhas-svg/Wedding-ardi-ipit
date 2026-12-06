@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Ardi & Ipit</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Poppins,sans-serif;
+ background:#faf6fc;color:#44334e;
+}
+h1,h2,h3{font-family:'Playfair Display',serif}
+button{cursor:pointer;font-family:inherit}
+
+/* PEMBUKA */
+#opening{
+ min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;color:white;
+ background:linear-gradient(#30203bb0,#30203be0),
+ url('https://images.unsplash.com/photo-1519741497674-611481863552?w=900') center/cover;
+}
+.open-card{
+ width:100%;max-width:450px;
+ padding:55px 20px;
+ border:1px solid #ffffff80;
+ border-radius:180px 180px 20px 20px;
+ background:#ffffff18;
+}
+.open-card p{font-size:12px;letter-spacing:3px}
+.open-card h1{font-size:48px;margin:25px 0;font-style:italic}
+.open-btn{
+ margin-top:30px;padding:13px 30px;
+ border:1px solid white;border-radius:30px;
+ background:transparent;color:white;
+}
+.open-btn:hover{background:white;color:#44334e}
+
+/* HALAMAN UTAMA */
+#main{display:none}
+.hero{
+ min-height:85vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;color:white;padding:20px;
+ background:linear-gradient(#30203b60,#30203bc9),
+ url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900') center/cover;
+}
+.hero h1{font-size:65px;font-style:italic;margin:20px 0}
+.hero p{letter-spacing:3px;font-size:12px}
+.section{padding:70px 18px;text-align:center}
+.section h2{font-size:36px;color:#79558d;margin-bottom:15px}
+.sub{font-size:12px;color:#95869d;margin-bottom:35px}
+.flower{color:#c7a56c;font-size:28px;margin:15px}
+
+/* MEMPELAI */
+.couple{
+ display:flex;justify-content:center;align-items:center;
+ flex-wrap:wrap;gap:25px;
+}
+.person{width:240px}
+.person img{
+ width:210px;height:260px;object-fit:cover;
+ border-radius:150px 150px 15px 15px;
+ border:5px solid white;
+}
+.person h3{font-size:27px;margin:15px 0 5px}
+.and{font-size:40px;color:#c7a56c}
+
+/* COUNTDOWN */
+.countdown-section{background:#eee3f3}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.time{
+ background:white;padding:18px 10px;
+ width:75px;border-radius:12px;
+}
+.time strong{display:block;font-size:24px;color:#79558d}
+.time span{font-size:10px}
+
+/* ACARA */
+.event{
+ max-width:430px;margin:auto;background:white;
+ padding:30px;border-radius:18px;
+ border-top:4px solid #c7a56c;
+ box-shadow:0 5px 20px #44334e15;
+}
+.event h3{font-size:26px;margin:15px 0}
+.event p{font-size:13px;line-height:2}
+.map{
+ display:inline-block;margin-top:20px;
+ background:#79558d;color:white;
+ text-decoration:none;padding:12px 25px;border-radius:30px;
+}
+
+/* GALERI */
+.gallery{
+ max-width:850px;margin:auto;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.gallery img{
+ width:100%;height:220px;object-fit:cover;
+ border-radius:12px;cursor:pointer;
+}
+#lightbox{
+ display:none;position:fixed;inset:0;
+ background:#170e20ed;z-index:10;
+ align-items:center;justify-content:center;padding:15px;
+}
+#lightbox img{max-width:95%;max-height:80vh;border-radius:12px}
+#lightbox button{
+ position:absolute;right:20px;top:15px;
+ background:none;color:white;border:0;font-size:35px;
+}
+
+/* RSVP */
+.rsvp{background:#eee3f3}
+form{
+ max-width:430px;margin:auto;
+ display:grid;gap:12px;
+}
+input,select,textarea{
+ width:100%;padding:14px;
+ border:1px solid #ddd;border-radius:9px;
+ font-family:inherit;
+}
+form button{
+ padding:14px;border:0;border-radius:30px;
+ background:#79558d;color:white;
+}
+footer{
+ background:#382747;color:white;
+ text-align:center;padding:40px 15px;
+}
+footer h2{font-size:32px;margin:15px}
+footer p{font-size:12px;line-height:2}
+
+@media(max-width:500px){
+ .hero h1{font-size:48px}
+ .gallery img{height:170px}
+ .section h2{font-size:31px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PEMBUKA -->
+<section id="opening">
+ <div class="open-card">
+  <p>THE WEDDING OF</p>
+  <div class="flower">✿</div>
+  <h1>Ardi & Ipit</h1>
+  <p>Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir di hari istimewa kami.</p>
+  <button class="open-btn" onclick="openInvitation()">
+   ✉ BUKA UNDANGAN
+  </button>
+ </div>
+</section>
+
+<!-- ISI UNDANGAN -->
+<div id="main">
+
+<section class="hero">
+ <div>
+  <p>THE WEDDING CELEBRATION</p>
+  <h1>Ardi & Ipit</h1>
+  <p>20 JUNI 2027</p>
+  <div class="flower">✿</div>
+  <p>Two Souls, One Beautiful Journey</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="flower">❀</div>
+ <h2>Assalamu'alaikum Wr. Wb.</h2>
+ <p class="sub">
+  Dengan memohon rahmat dan ridho Allah SWT,
+  kami bermaksud mengundang Anda untuk hadir
+  di acara pernikahan kami.
+ </p>
+</section>
+
+<section class="section">
+ <h2>The Happy Couple</h2>
+ <p class="sub">Dua hati yang dipertemukan dalam cinta</p>
+ <div class="couple">
+  <div class="person">
+   <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500" alt="Ardi">
+   <h3>Ardi</h3>
+   <p>Putra dari Bapak & Ibu</p>
+  </div>
+  <div class="and">&</div>
+  <div class="person">
+   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Ipit">
+   <h3>Ipit</h3>
+   <p>Putri dari Bapak & Ibu</p>
+  </div>
+ </div>
+</section>
+
+<section class="section countdown-section">
+ <h2>Counting The Days</h2>
+ <p class="sub">Menuju hari bahagia kami</p>
+ <div class="countdown">
+  <div class="time"><strong id="days">00</strong><span>Hari</span></div>
+  <div class="time"><strong id="hours">00</strong><span>Jam</span></div>
+  <div class="time"><strong id="minutes">00</strong><span>Menit</span></div>
+  <div class="time"><strong id="seconds">00</strong><span>Detik</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Wedding Event</h2>
+ <p class="sub">Catat tanggal istimewa kami</p>
+ <div class="event">
+  <div class="flower">✿</div>
+  <h3>Akad Nikah</h3>
+  <p>Minggu, 20 Juni 2027<br>08.00 WIB</p>
+  <hr style="margin:20px 0;border:0;border-top:1px solid #eee">
+  <h3>Resepsi</h3>
+  <p>Minggu, 20 Juni 2027<br>11.00 - 14.00 WIB</p>
+  <p style="margin-top:20px"><b>Gedung Pernikahan</b><br>Bandung, Jawa Barat</p>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=gedung+pernikahan+Bandung" target="_blank">📍 Lihat Lokasi</a>
+ </div>
+</section>
+
+<section class="section" style="background:#f0e7f4">
+ <h2>Our Gallery</h2>
+ <p class="sub">Beautiful moments of our journey</p>
+ <div class="gallery">
+  <img onclick="showPhoto(this)" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Wedding">
+  <img onclick="showPhoto(this)" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Wedding">
+  <img onclick="showPhoto(this)" src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600" alt="Wedding">
+  <img onclick="showPhoto(this)" src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=600" alt="Wedding">
+ </div>
+</section>
+
+<section class="section">
+ <div class="flower">❀</div>
+ <h2>Our Happiness</h2>
+ <p style="max-width:550px;margin:auto;line-height:2;font-size:13px">
+  Pernikahan bukan hanya tentang dua insan yang saling mencintai,
+  tetapi tentang dua hati yang bersedia tumbuh dan berjalan
+  bersama dalam setiap keadaan.
+ </p>
+</section>
+
+<section class="section rsvp">
+ <h2>RSVP</h2>
+ <p class="sub">Konfirmasi kehadiran Anda</p>
+ <form id="rsvpForm">
+  <input id="guestName" placeholder="Nama lengkap" required>
+  <select id="attendance" required>
+   <option value="">Pilih kehadiran</option>
+   <option>Hadir</option>
+   <option>Tidak hadir</option>
+  </select>
+  <textarea id="message" rows="4" placeholder="Ucapan dan doa"></textarea>
+  <button type="submit">Kirim Konfirmasi 💌</button>
+ </form>
+</section>
+
+<footer>
+ <div class="flower">✿</div>
+ <p>Terima kasih atas doa dan restunya</p>
+ <h2>Ardi & Ipit</h2>
+ <p>20 Juni 2027</p>
+ <p>Made with Love ♡</p>
+</footer>
+
+</div>
+
+<div id="lightbox" onclick="closePhoto()">
+ <button>×</button>
+ <img id="largePhoto" alt="Foto diperbesar">
+</div>
+
+<script>
+function openInvitation(){
+ document.getElementById("opening").style.display="none";
+ document.getElementById("main").style.display="block";
+ window.scrollTo(0,0);
+}
+
+// COUNTDOWN
+const weddingDate=new Date("June 20, 2027 08:00:00").getTime();
+
+function updateCountdown(){
+ const distance=weddingDate-Date.now();
+ if(distance<=0)return;
+
+ document.getElementById("days").textContent=Math.floor(distance/86400000);
+ document.getElementById("hours").textContent=Math.floor(distance%86400000/3600000);
+ document.getElementById("minutes").textContent=Math.floor(distance%3600000/60000);
+ document.getElementById("seconds").textContent=Math.floor(distance%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// GALERI
+function showPhoto(img){
+ document.getElementById("largePhoto").src=img.src;
+ document.getElementById("lightbox").style.display="flex";
+}
+function closePhoto(){
+ document.getElementById("lightbox").style.display="none";
+}
+
+// RSVP WHATSAPP
+document.getElementById("rsvpForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("guestName").value;
+ const attendance=document.getElementById("attendance").value;
+ const message=document.getElementById("message").value;
+ const phone="6281234567890";
+
+ const text=`Halo, saya ${name}. Kehadiran: ${attendance}. Ucapan: ${message}`;
+
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text),"_blank");
+});
+</script>
+
+</body>
+</html>
